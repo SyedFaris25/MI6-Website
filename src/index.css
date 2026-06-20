@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-900: #064e3b;
+  --color-emerald-800: #065f46;
+  --color-emerald-700: #047857;
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-gold: #c9a84c;
+  --color-gold-light: #d4b963;
+  --color-gold-dark: #a07d2e;
+  --color-ivory: #f5f0e8;
+  --color-parchment: #e8dcc8;
+  --color-dark: #0a0a0a;
+  --color-dark-gray: #1a1a1a;
+  --color-dark-surface: #111111;
+  --color-victorian-bg: #0d0d0d;
+  --color-blood-red: #8b0000;
+  --font-victorian: 'Playfair Display', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-mono: 'Special Elite', cursive;
+  --font-heading: 'Cinzel', serif;
+  --font-handwriting: 'Dancing Script', cursive;
+}
+
+@font-face {
+  font-family: 'Special Elite';
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) var(--color-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-dark);
+  color: var(--color-ivory);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-dark);
+}
+
+/* Victorian ornament divider */
+.victorian-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.victorian-divider::before,
+.victorian-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+}
+
+.victorian-divider .ornament {
+  color: var(--color-gold);
+  font-size: 1.5rem;
+}
+
+/* Typewriter cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-gold);
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Fog effect */
+.fog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.15;
+}
+
+.fog-layer {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,192L48,176C96,160,192,128,288,138.7C384,149,480,203,576,208C672,213,768,171,864,149.3C960,128,1056,128,1152,149.3C1248,171,1344,213,1392,234.7L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+  animation: fogMove 30s linear infinite;
+}
+
+.fog-layer:nth-child(2) {
+  animation-duration: 45s;
+  animation-direction: reverse;
+  opacity: 0.5;
+  top: 20%;
+}
+
+@keyframes fogMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Gold particle effect */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Ink spread effect */
+.ink-spread {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink-spread::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.1), transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 1s ease-out;
+}
+
+.ink-spread:hover::after {
+  width: 300%;
+  height: 300%;
+}
+
+/* Victorian border pattern */
+.victorian-border {
+  border: 2px solid var(--color-gold);
+  position: relative;
+}
+
+.victorian-border::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+/* Document texture */
+.parchment-bg {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 50%),
+    linear-gradient(180deg, #0d0d0d 0%, #111111 100%);
+}
+
+/* Wax seal */
+.wax-seal {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c0392b, #8b0000, #5a0000);
+  box-shadow: 
+    0 4px 15px rgba(139, 0, 0, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Rain drops */
+@keyframes rainDrop {
+  0% { transform: translateY(-10vh); opacity: 0; }
+  10% { opacity: 0.6; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+.rain-drop {
+  position: fixed;
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, rgba(200, 200, 255, 0.3));
+  animation: rainDrop linear infinite;
+  pointer-events: none;
+}
+
+/* Glowing text */
+.glow-text {
+  text-shadow: 0 0 10px rgba(201, 168, 76, 0.5), 0 0 30px rgba(201, 168, 76, 0.2);
+}
+
+/* Victorian stamp */
+.classified-stamp {
+  font-family: var(--font-heading);
+  color: var(--color-blood-red);
+  border: 3px solid var(--color-blood-red);
+  padding: 0.5rem 1.5rem;
+  transform: rotate(-12deg);
+  font-weight: bold;
+  letter-spacing: 4px;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+/* Page transition */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--color-dark);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive helpers */
+@media (max-width: 768px) {
+  .victorian-divider {
+    padding: 1rem 0;
+  }
+}
